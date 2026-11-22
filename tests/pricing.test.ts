@@ -9,12 +9,11 @@ test("cash-on-delivery totals use integer paise and apply the delivery threshold
 test("collections distinguish preparation type from food category", () => {
   const bakedBrownie = sampleProducts.find(p => p.id === "baked-brownies")!;
   const brownieMix = sampleProducts.find(p => p.id === "brownie")!;
-  const cookies = sampleProducts.find(p => p.id === "choc-chip-cookies")!;
   assert.equal(matchesCollection(bakedBrownie, "Ready to eat"), true);
   assert.equal(matchesCollection(bakedBrownie, "Premixes"), false);
+  assert.equal(matchesCollection(bakedBrownie, "Sweet treats"), true);
   assert.equal(matchesCollection(brownieMix, "Premixes"), true);
   assert.equal(matchesCollection(brownieMix, "Ready to eat"), false);
-  assert.equal(matchesCollection(cookies, "Cookies"), true);
-  assert.equal(matchesCollection({ ...cookies, productType: "PREMIX" }, "Ready to eat"), false);
-  assert.equal(matchesCollection(cookies, "All products"), true);
+  assert.equal(matchesCollection(brownieMix, "Sweet treats"), true);
+  assert.equal(matchesCollection(bakedBrownie, "All products"), true);
 });

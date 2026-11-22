@@ -6,7 +6,7 @@ Kitchen Crisp is a small Indian food and premix shop. Customers need to understa
 
 ## Structure and journeys
 
-The home page introduces both premixes and ready-to-eat food with an immediate shop link. A numbered index highlights breakfast, premixes, food platters and cookies. Catalogue filters distinguish preparation type from food category; product labels and detail instructions make clear whether cooking is required. Product details, bag and delivery forms use dialogs. The kitchen note, ordering instructions and FAQs answer questions after the products. Admin work lives at `/admin`.
+The home page introduces both premixes and ready-to-eat food with an immediate shop link. A numbered index highlights premixes and sweet treats. Catalogue filters distinguish preparation type from food category; product labels and detail instructions make clear whether cooking is required. Product details, bag and delivery forms use dialogs. The kitchen note, ordering instructions and FAQs answer questions after the products. Admin work lives at `/admin`.
 
 Key flows: category/search → product → bag → verified account → address → COD confirmation; email/password → emailed OTP → account/orders; verified admin → products → add/edit/visibility → storefront.
 
