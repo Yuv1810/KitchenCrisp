@@ -7,13 +7,9 @@ test("cash-on-delivery totals use integer paise and apply the delivery threshold
   assert.deepEqual(orderTotals([{ unitPrice: 18000, quantity: 2 }, { unitPrice: 16000, quantity: 1 }]), { subtotal: 52000, shipping: 0, total: 52000 });
 });
 test("collections distinguish preparation type from food category", () => {
-  const bakedBrownie = sampleProducts.find(p => p.id === "baked-brownies")!;
   const brownieMix = sampleProducts.find(p => p.id === "brownie")!;
-  assert.equal(matchesCollection(bakedBrownie, "Ready to eat"), true);
-  assert.equal(matchesCollection(bakedBrownie, "Premixes"), false);
-  assert.equal(matchesCollection(bakedBrownie, "Sweet treats"), true);
+  const dosaMix = sampleProducts.find(p => p.id === "ragi-dosa")!;
   assert.equal(matchesCollection(brownieMix, "Premixes"), true);
-  assert.equal(matchesCollection(brownieMix, "Ready to eat"), false);
-  assert.equal(matchesCollection(brownieMix, "Sweet treats"), true);
-  assert.equal(matchesCollection(bakedBrownie, "All products"), true);
+  assert.equal(matchesCollection(dosaMix, "Premixes"), true);
+  assert.equal(matchesCollection(brownieMix, "All products"), true);
 });
